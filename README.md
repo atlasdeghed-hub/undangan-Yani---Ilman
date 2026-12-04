@@ -2,7 +2,6 @@
 <p align="center">
   <img src="sampul-ilman-yani.png" width="100%" alt="Undangan Ilman dan Yani">
 </p>
-
 <p align="center">
   <a href="https://atlasdeghed-hub.github.io/undangan-Yani---Ilman/">
     BUKA UNDANGAN PERNIKAHAN 💍
@@ -55,9 +54,9 @@ Two Souls, One Destiny
 🌸 WAKTU & TEMPAT ACARA
 
 Keterangan| Informasi
-Hari/Tanggal| [02 Januari 202027]
-Waktu| [09:00]
-Tempat| [https://maps.app.goo.gl/dmuP1QfobbUk4geE6]
+🗓Hari/Tanggal| [02 Januari 202027]
+🕐Waktu| [09:00]
+📍Tempat| [Kp. Parung Dadap, RT/RW 002/001, Desa Hegarmanah, Kecamatan Babakancikao, Purwakarta.]
 
 ---
 
