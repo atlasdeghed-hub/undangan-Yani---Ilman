@@ -61,7 +61,7 @@ PENUTUP
 
 Atas kehadiran serta doa restunya, kami mengucapkan terima kasih yang sebesar-besarnya.
 
-<p align="center"> وَبَارَكَ اللَّهُ لَكُمْ وَبَارَكَ عَلَيْكُمْ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+<p align="center"> [وَبَارَكَ اللَّهُ لَكُمْ وَبَارَكَ عَلَيْكُمْ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ]
 
 Semoga Allah memberkahi kalian, melimpahkan keberkahan atas kalian, dan menyatukan kalian berdua dalam kebaikan.
 
