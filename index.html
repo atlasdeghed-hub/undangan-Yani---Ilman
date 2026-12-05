@@ -789,12 +789,21 @@ function showSlide(n) {
 }
 
 function nextSlide() {
+  if (currentSlide === slides.length - 1) {
+    // Kembali ke sampul PNG setelah halaman terakhir
+    slides[currentSlide].classList.remove("active");
+    currentSlide = 0;
+
+    document.getElementById("pageNumber").textContent = "1 / 11";
+
+    coverPng.classList.add("active");
+    return;
+  }
+
   showSlide(currentSlide + 1);
 }
 
-function prevSlide() {
-  showSlide(currentSlide - 1);
-}
+
 
 /* MUSIK */
 function mulaiMusik() {
