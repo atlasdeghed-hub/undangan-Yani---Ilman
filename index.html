@@ -427,7 +427,7 @@ textarea{resize:vertical;min-height:100px}
   color:#f5d989;
   font-size:12px;
   pointer-events:none;
-  z-index:5;
+  z-index:10000;
   animation:starFall linear forwards;
   text-shadow:0 0 8px #f8dc91,0 0 18px #fff
 }
@@ -770,7 +770,7 @@ textarea{resize:vertical;min-height:100px}
 let currentSlide = 0;
 const slides = document.querySelectorAll(".slide");
 
-/* COVER PNG: KETUK DI MANA SAJA UNTUK MEMBUKA COVER HTML */
+/* COVER PNG: KETUK UNTUK MEMBUKA COVER HTML */
 const coverPng = document.getElementById("coverPng");
 
 coverPng.addEventListener("click", function() {
@@ -907,20 +907,21 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* EFEK BINTANG JATUH */
+/* EFEK BINTANG JATUH DI SEMUA HALAMAN */
 function createStar() {
   const star = document.createElement("div");
   star.className = "star";
   star.textContent = "✦";
   star.style.left = Math.random() * 100 + "vw";
+  star.style.fontSize = (10 + Math.random() * 13) + "px";
   star.style.animationDuration =
-    (8 + Math.random() * 4) + "s";
+    (4 + Math.random() * 5) + "s";
 
   document.body.appendChild(star);
 
   setTimeout(function() {
     star.remove();
-  }, 13000);
+  }, 10000);
 }
 
 /* EFEK BUNGA BERGUGURAN */
