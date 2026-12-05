@@ -193,9 +193,16 @@ input:focus,textarea:focus{border-color:#176047;box-shadow:0 0 0 3px #17604720}t
 </div>
 
 <script>
+
+  const coverPng = document.getElementById("sampul.ilman-yani.png");
+
+coverPng.addEventListener("click", function() {
+  bukaCoverLama();
+});
   function bukaCoverLama() {
-  document.getElementById("coverPng").classList.remove("active");
+  document.getElementById("sampul.ilman-yani.png").classList.remove("active");
   showSlide(0);
+  }
 }
   
 let currentSlide = 0;
