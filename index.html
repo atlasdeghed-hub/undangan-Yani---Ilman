@@ -766,35 +766,59 @@ textarea{resize:vertical;min-height:100px}
   <button onclick="nextSlide()">LANJUT</button>
 </div>
 
+ 
 <script>
 let currentSlide = 0;
 const slides = document.querySelectorAll(".slide");
-
-/* COVER PNG: KETUK UNTUK MEMBUKA COVER HTML */
 const coverPng = document.getElementById("coverPng");
+const pageNumber = document.getElementById("pageNumber");
 
+/* STATUS AWAL: SAMPUL PNG */
+let sedangDiSampulPng = true;
+
+/* KETUK SAMPUL PNG UNTUK MEMBUKA SAMPUL HTML */
 coverPng.addEventListener("click", function() {
   coverPng.classList.remove("active");
+  sedangDiSampulPng = false;
+
+  slides.forEach(function(slide) {
+    slide.classList.remove("active");
+  });
+
+  currentSlide = 0;
+  slides[0].classList.add("active");
+  pageNumber.textContent = "1 / " + slides.length;
 });
 
-/* SISTEM NAVIGASI SLIDE */
+/* TAMPILKAN SLIDE */
 function showSlide(n) {
-  slides[currentSlide].classList.remove("active");
+  slides.forEach(function(slide) {
+    slide.classList.remove("active");
+  });
+
   currentSlide = (n + slides.length) % slides.length;
+
   void slides[currentSlide].offsetWidth;
   slides[currentSlide].classList.add("active");
 
-  document.getElementById("pageNumber").textContent =
+  pageNumber.textContent =
     (currentSlide + 1) + " / " + slides.length;
 }
 
+/* LANJUT KE SLIDE BERIKUTNYA */
 function nextSlide() {
-  if (currentSlide === slides.length - 1) {
-    // Kembali ke sampul PNG setelah halaman terakhir
-    slides[currentSlide].classList.remove("active");
-    currentSlide = 0;
+  if (sedangDiSampulPng) return;
 
-    document.getElementById("pageNumber").textContent = "1 / 11";
+  /* JIKA SUDAH DI SLIDE TERAKHIR */
+  if (currentSlide === slides.length - 1) {
+    slides.forEach(function(slide) {
+      slide.classList.remove("active");
+    });
+
+    currentSlide = 0;
+    sedangDiSampulPng = true;
+
+    pageNumber.textContent = "1 / " + slides.length;
 
     coverPng.classList.add("active");
     return;
@@ -803,7 +827,21 @@ function nextSlide() {
   showSlide(currentSlide + 1);
 }
 
+/* KEMBALI KE SLIDE SEBELUMNYA */
+function prevSlide() {
+  if (sedangDiSampulPng) return;
 
+  /* DARI SAMPUL HTML KEMBALI KE SAMPUL PNG */
+  if (currentSlide === 0) {
+    slides[0].classList.remove("active");
+    sedangDiSampulPng = true;
+    coverPng.classList.add("active");
+    pageNumber.textContent = "1 / " + slides.length;
+    return;
+  }
+
+  showSlide(currentSlide - 1);
+}
 
 /* MUSIK */
 function mulaiMusik() {
@@ -821,15 +859,20 @@ function mulaiMusik() {
 
 /* SAMPUL HTML HANYA DIBUKA MELALUI TOMBOL */
 function bukaUndangan() {
+  if (sedangDiSampulPng) return;
+
   mulaiMusik();
   showSlide(1);
 }
 
 /* KETUK AREA SLIDE 2–11 UNTUK LANJUT */
-slides.forEach(function(slide) {
+slides.forEach(function(slide, index) {
   slide.addEventListener("click", function(event) {
-    if (slide.classList.contains("cover")) return;
+    if (sedangDiSampulPng) return;
+    if (index === 0) return;
+
     if (event.target.closest("button,a,input,textarea")) return;
+
     nextSlide();
   });
 });
@@ -958,6 +1001,7 @@ function createFlower() {
 setInterval(createStar, 1100);
 setInterval(createFlower, 1500);
 </script>
+
 
 </body>
 </html>
